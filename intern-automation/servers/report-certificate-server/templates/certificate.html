@@ -1,0 +1,304 @@
+<!-- Certificate Template -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Internship Certificate - {{ intern_name }}</title>
+   <style>
+      @page {
+         size: A4;
+         margin: 0;
+      }
+
+      * {
+         margin: 0;
+         padding: 0;
+         box-sizing: border-box;
+      }
+
+      body {
+         font-family: 'Times New Roman', serif;
+         background-color: #f5f5f5;
+         padding: 20px;
+      }
+
+      .certificate-container {
+         width: 210mm;
+         min-height: 297mm;
+         margin: 0 auto;
+         background: white;
+         padding: 40px 50px;
+         box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+         position: relative;
+         border: 15px solid #2c3e50;
+      }
+
+      .certificate-inner-border {
+         border: 3px solid #c0a062;
+         padding: 30px;
+         min-height: calc(297mm - 140px);
+      }
+
+      .header {
+         text-align: center;
+         margin-bottom: 30px;
+         border-bottom: 2px solid #2c3e50;
+         padding-bottom: 20px;
+      }
+
+      .company-name {
+         font-size: 32px;
+         font-weight: bold;
+         color: #2c3e50;
+         letter-spacing: 2px;
+         margin-bottom: 5px;
+      }
+
+      .company-tagline {
+         font-size: 14px;
+         color: #7f8c8d;
+         text-transform: uppercase;
+         letter-spacing: 3px;
+         margin-bottom: 15px;
+      }
+
+      .reference-info {
+         display: flex;
+         justify-content: space-between;
+         font-size: 12px;
+         color: #34495e;
+         margin-top: 10px;
+      }
+
+      .certificate-title {
+         text-align: center;
+         font-size: 36px;
+         font-weight: bold;
+         color: #2c3e50;
+         margin: 40px 0 30px 0;
+         text-transform: uppercase;
+         letter-spacing: 4px;
+      }
+
+      .certificate-body {
+         text-align: justify;
+         line-height: 2;
+         font-size: 16px;
+         color: #2c3e50;
+         margin: 30px 0;
+         padding: 0 20px;
+      }
+
+      .certificate-body p {
+         margin-bottom: 20px;
+      }
+
+      .highlight {
+         font-weight: bold;
+         color: #2c3e50;
+      }
+
+      .signature-section {
+         margin-top: 60px;
+         text-align: right;
+         padding-right: 50px;
+      }
+
+      .signature-line {
+         width: 250px;
+         border-top: 2px solid #2c3e50;
+         margin: 50px 0 10px auto;
+      }
+
+      .signatory-name {
+         font-weight: bold;
+         font-size: 16px;
+         color: #2c3e50;
+         margin-bottom: 5px;
+      }
+
+      .signatory-designation {
+         font-size: 14px;
+         color: #34495e;
+         text-transform: uppercase;
+         letter-spacing: 1px;
+      }
+
+      .for-organization {
+         margin-bottom: 10px;
+         font-size: 14px;
+         font-weight: bold;
+         color: #2c3e50;
+      }
+
+      /* Badge Styles */
+      .badge-container {
+         text-align: center;
+         margin: 40px 0 30px 0;
+      }
+
+      .distinction-badge {
+         position: relative;
+         width: 180px;
+         height: 180px;
+         margin: 0 auto;
+         background: linear-gradient(135deg, #d4af37 0%, #f9e076 50%, #d4af37 100%);
+         border-radius: 50%;
+         border: 8px solid #b8941f;
+         box-shadow:
+            0 8px 20px rgba(0, 0, 0, 0.3),
+            inset 0 2px 5px rgba(255, 255, 255, 0.5),
+            inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         justify-content: center;
+      }
+
+      .badge-outer-ring {
+         position: absolute;
+         top: 12px;
+         font-size: 14px;
+         font-weight: bold;
+         color: #654321;
+         letter-spacing: 2px;
+         text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+      }
+
+      .badge-center {
+         text-align: center;
+         padding: 10px;
+      }
+
+      .badge-title {
+         font-size: 16px;
+         font-weight: bold;
+         color: #4a3319;
+         line-height: 1.1;
+         text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.3);
+      }
+
+      .badge-subtitle {
+         font-size: 11px;
+         color: #654321;
+         margin-top: 5px;
+         font-style: italic;
+      }
+
+      .laurel {
+         position: absolute;
+         font-size: 35px;
+         bottom: 25px;
+         filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3));
+      }
+
+      .laurel-left {
+         left: 15px;
+         transform: scaleX(-1);
+      }
+
+      .laurel-right {
+         right: 15px;
+      }
+
+      .company-footer {
+         margin-top: 40px;
+         padding-top: 20px;
+         border-top: 2px solid #ecf0f1;
+         text-align: center;
+         font-size: 11px;
+         color: #7f8c8d;
+         line-height: 1.6;
+      }
+
+      @media print {
+         body {
+            background-color: white;
+            padding: 0;
+         }
+
+         .certificate-container {
+            box-shadow: none;
+            page-break-after: avoid;
+         }
+      }
+   </style>
+</head>
+
+<body>
+   <div class="certificate-container">
+      <div class="certificate-inner-border">
+         <div class="header">
+            <div class="company-name">{{ company_name }}</div>
+            {% if company_tagline %}
+            <div class="company-tagline">{{ company_tagline }}</div>
+            {% endif %}
+            <div class="reference-info">
+               <span>Ref. {{ reference_number }}</span>
+               <span>{{ issue_date }}</span>
+            </div>
+         </div>
+
+         <div class="certificate-title">
+            CERTIFICATE OF INTERNSHIP
+         </div>
+
+         <div class="certificate-body">
+            <p>
+               This is to certify that <span class="highlight">{{ intern_title }} {{ intern_name }}</span>
+               bearing Internship ID No: <span class="highlight">{{ internship_id }}</span> was associated with
+               <span class="highlight">{{ organization_name }}</span> from <span class="highlight">{{ start_date
+                  }}</span>
+               to <span class="highlight">{{ end_date }}</span> as <span class="highlight">INTERN</span>
+               in the project titled <span class="highlight">{{ project_domain }}</span>.
+            </p>
+
+            <p>{{ performance_text }}</p>
+
+            <p>We wish the Intern the very best for their career and future endeavours.</p>
+         </div>
+
+         <div class="signature-section">
+            <div class="for-organization">FOR {{ organization_name | upper }}</div>
+            <div class="signature-line"></div>
+            {% if signatory_name %}
+            <div class="signatory-name">{{ signatory_name }}</div>
+            {% endif %}
+            {% if signatory_designation %}
+            <div class="signatory-designation">{{ signatory_designation }}</div>
+            {% endif %}
+         </div>
+
+         {% if has_badge %}
+         <div class="badge-container">
+            <div class="distinction-badge">
+               <div class="badge-outer-ring">DISTINCT BADGE</div>
+               <div class="badge-center">
+                  <div class="badge-title">INTERNSHIP</div>
+                  <div class="badge-title">RECOGNITION</div>
+                  <div class="badge-title">AWARDED</div>
+                  <div class="badge-subtitle">EXCELLENCE IN PRACTICE</div>
+               </div>
+               <div class="laurel laurel-left">🌿</div>
+               <div class="laurel laurel-right">🌿</div>
+            </div>
+         </div>
+         {% endif %}
+
+         {% if company_address or company_registration %}
+         <div class="company-footer">
+            {% if company_address %}
+            <p>{{ company_address }}</p>
+            {% endif %}
+            {% if company_registration %}
+            <p>{{ company_registration }}</p>
+            {% endif %}
+         </div>
+         {% endif %}
+      </div>
+   </div>
+</body>
+
+</html>
